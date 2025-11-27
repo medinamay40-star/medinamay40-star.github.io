@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Manitas verdes</title>
+       
+    </head>
+    <body>
+
+<!-- Fuentes -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#f3fff6;
+    --green-1:#e8ffef;
+    --green-2:#d0f9d6;
+    --accent:#2f9e4a;
+    --accent-2:#1b7a33;
+    --soft:#bfeac4;
+    --card:#ffffff;
+    --muted:#356b3f;
+    --glass: rgba(255,255,255,0.6);
+    --radius:14px;
+    --shadow: 0 6px 24px rgba(20,60,20,0.08);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,var(--bg),#ecfff0 40%);
+    color: #0f2d18;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.45;
+    padding:32px;
+  }
+
+  header{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    margin-bottom:22px;
+  }
+  .logo{
+    width:86px;
+    height:86px;
+    border-radius:16px;
+    background:linear-gradient(135deg,var(--green-2),var(--green-1));
+    box-shadow:var(--shadow);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .logo svg{width:56px;height:56px;filter:drop-shadow(0 6px 12px rgba(27,122,51,0.12));}
+
+  h1{
+    margin:0;
+    font-family:'Playfair Display', serif;
+    font-size:28px;
+    color:var(--accent-2);
+  }
+  p.lead{
+    margin:6px 0 0 0;
+    color:var(--muted);
+    font-size:14px;
+    font-family:Montserrat, sans-serif;
+  }
+
+  main{
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:24px;
+    margin-top:20px;
+    align-items:start;
+  }
+
+  /* tarjeta principal */
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:20px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+
+  .hero{
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+  }
+  .hero .hex{
+    background:linear-gradient(180deg,#f7fff8,#e8ffef);
+    border-radius:12px;
+    padding:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .hero h2{
+    margin:0;
+    color:var(--accent);
+    font-family:Montserrat, sans-serif;
+    font-size:20px;
+  }
+  .hero p{
+    margin:8px 0 0 0;
+    color:#2b4f36;
+  }
+
+  /* tabla limpia */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+    font-size:14px;
+  }
+  thead tr th{
+    text-align:left;
+    font-weight:600;
+    padding:10px 12px;
+    background:linear-gradient(90deg,var(--green-1),var(--soft));
+    color:var(--accent-2);
+    border-radius:8px;
+    font-family:Montserrat, sans-serif;
+  }
+  tbody tr td{
+    padding:12px;
+    border-bottom:1px dashed #e6f3ea;
+    color:#164923;
+  }
+
+  .mini-grid{
+    display:grid;
+    grid-template-columns: repeat(2,1fr);
+    gap:12px;
+    margin-top:14px;
+  }
+
+  .stat{
+    background:linear-gradient(180deg,#ffffff, #f7fff8);
+    border-radius:10px;
+    padding:12px;
+    text-align:center;
+  }
+  .stat .num{font-weight:700;color:var(--accent-2);font-size:18px}
+  .stat .label{font-size:12px;color:#2d5336;margin-top:6px}
+
+  aside .card{
+    position:sticky;
+    top:28px;
+  }
+
+  .types ul{padding-left:18px;margin:8px 0;color:#234a2b}
+  .cta{
+    margin-top:14px;
+    display:flex;
+    gap:10px;
+  }
+  .btn{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:white;
+    border:none;
+    padding:10px 14px;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(25,100,50,0.12);
+    font-family:Montserrat, sans-serif;
+  }
+  .ghost{
+    background:transparent;
+    border:2px solid var(--accent-2);
+    color:var(--accent-2);
+  }
+
+  footer{margin-top:18px;color:#274a2f;font-size:13px}
+
+  /* tarjetas inferiores */
+  .grid-3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-top:14px;
+  }
+  .small{
+    padding:12px;border-radius:12px;background:linear-gradient(180deg,#ffffff,#f1fff5);
+    text-align:center;
+  }
+  .small svg{max-width:60px;height:60px}
+
+  /* responsive */
+  @media (max-width:980px){
+    main{grid-template-columns:1fr; padding-bottom:40px}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:520px){
+    .grid-3{grid-template-columns:1fr}
+    header{align-items:flex-start}
+    .logo{width:64px;height:64px}
+  }
+
+  /* tipografías decorativas */
+  .quote{
+    margin:12px 0 0 0;
+    padding:12px;
+    border-left:4px solid var(--accent);
+    background:linear-gradient(90deg, rgba(47,158,74,0.04), rgba(27,122,51,0.02));
+    font-style:italic;
+    color:#1f4728;
+    border-radius:8px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo" aria-hidden="true">
+      <!-- ícono estilo manitas/hoja -->
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="logo manitas verdes">
+        <rect width="64" height="64" rx="12" fill="url(#g)"/>
+        <defs>
+          <linearGradient id="g" x1="0" x2="64" y1="0" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#cfffdd"/>
+            <stop offset="1" stop-color="#b8f0b8"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 10c6 0 10 6 10 6s-4 6-10 6-10-6-10-6 4-6 10-6z" fill="#2f9e4a"/>
+        <path d="M20 36c0-8 12-16 12-16s12 8 12 16-5 18-12 18S20 44 20 36z" fill="#1b7a33"/>
+        <circle cx="32" cy="40" r="4" fill="#e8fff0"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Manitas Verdes</h1>
+      <p class="lead">El plástico y su impacto real — ideas y cosas que puedes hacer hoy para reducir, reutilizar y respirar más tranquilo.</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- columna principal -->
+    <section class="card">
+      <div class="hero">
+        <div class="hex" aria-hidden="true">
+          <!-- flor/hoja decorativa SVG -->
+          <svg viewBox="0 0 48 48" width="72" height="72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="24" cy="24" r="24" fill="url(#h)"/>
+            <defs>
+              <linearGradient id="h" x1="0" x2="48" y1="0" y2="48">
+                <stop offset="0" stop-color="#e8ffef"/>
+                <stop offset="1" stop-color="#bff0c6"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 12c6 0 10 6 10 12s-4 12-10 12-10-6-10-12 4-12 10-12z" fill="#2f9e4a"/>
+          </svg>
+        </div>
+
+        <div>
+          <h2>¿Por qué importa el plástico?</h2>
+          <p>La producción global creció hasta superar cientos de millones de toneladas al año. Mucho plástico termina en rellenos, en los mares o disperso en la naturaleza, donde se degrada muy lento y suelta químicos que dañan ecosistemas y personas. Reutilizar es una estrategia poderosa para frenarlo.</p>
+        </div>
+      </div>
+
+      <div class="mini-grid">
+        <div class="stat">
+          <div class="num">~ 390 Millones </div>
+          <div class="label">Producción mundial anual</div>
+        </div>
+        <div class="stat">
+          <div class="num">~ 9–10 %</div>
+          <div class="label">Se recicla realmente</div>
+        </div>
+        <div class="stat">
+          <div class="num">~ 80 %</div>
+          <div class="label">Acaba en rellenos/ambiente</div>
+        </div>
+        <div class="stat">
+          <div class="num">Reutilizar</div>
+          <div class="label">Estrategia con alto impacto</div>
+        </div>
+      </div>
+
+      <!-- tabla: Producción y manejo -->
+      <section style="margin-top:18px;">
+        <h3 style="font-family:Montserrat, sans-serif;color:var(--accent-2);margin:0 0 8px 0">Producción y manejo</h3>
+        <table aria-label="Datos de producción y manejo del plástico">
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Dato clave</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Producción mundial</td>
+              <td>~ 390 millones de toneladas al año</td>
+            </tr>
+            <tr>
+              <td>Reciclaje efectivo</td>
+              <td>~9 –  10% del total</td>
+            </tr>
+            <tr>
+              <td>Incineración</td>
+              <td>~12–15% (emisiones y contaminantes)</td>
+            </tr>
+            <tr>
+              <td>Acumulación/abandonado</td>
+              <td>~80% (rellenos, tiraderos, ecosistemas)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- tipos de plásticos -->
+      <section style="margin-top:18px;">
+        <h3 style="font-family:Montserrat, sans-serif;color:var(--accent-2);margin:0 0 8px 0">Tipos de plástico (lo que más verás)</h3>
+        <div class="types">
+          <ul>
+            <li><strong>PET</strong> — botellas; reciclable mecánica o químicamente (depolimerización).</li>
+            <li><strong>HDPE / LDPE</strong> — bolsas, contenedores; reciclables pero su calidad baja en cada ciclo.</li>
+            <li><strong>PP</strong> — tapas, envases; reciclable, pero los aditivos y mezclas complican el proceso.</li>
+            <li><strong>PVC / PS</strong> — más difíciles: liberan sustancias tóxicas y son menos compatibles con reciclaje.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- impacto ambiental -->
+      <section style="margin-top:12px;">
+        <h3 style="font-family:Montserrat, sans-serif;color:var(--accent-2);margin:0 0 8px 0">Contaminación y salud</h3>
+        <p style="margin:0;color:#274a2f">
+          La degradación produce micro y nanoplásticos que se dispersan en suelos, ríos y océanos, atrapan contaminantes orgánicos y liberan aditivos (ftalatos, retardantes) que pueden ser disruptores endocrinos. En los océanos se forman concentraciones enormes y la vida marina ingiere fragmentos que suben por la cadena alimentaria.
+        </p>
+      </section>
+
+      <div class="quote">
+        No tires tu futuro, ¡recicla!
+      </div>
+
+      <!-- Sección: Qué puedes hacer -->
+      <section style="margin-top:14px;">
+        <h3 style="font-family:Montserrat, sans-serif;color:var(--accent-2);margin:0 0 8px 0">¿Qué podemos hacer hoy? </h3>
+        <table aria-label="Acciones para reducir">
+          <thead>
+            <tr><th>Acción</th><th>Por qué funciona</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Reutilizar envases y bolsas</td><td>Evita producir nuevos objetos y reduce emisiones de CO₂</td></tr>
+            <tr><td>Elegir productos con menos empaque</td><td>Menos demanda de polímeros nuevos</td></tr>
+            <tr><td>Separar en origen</td><td>Mejora la calidad del reciclado y reduce mezclas</td></tr>
+            <tr><td>Apoyar tiendas que recogen retornables</td><td>Fomenta circuitos circulares locales</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <footer>
+        <small>Pequeñas acciones, grandes diferencias - un paso verde a la vez ❤</small>
+      </footer>
+    </section>
+
+    <!-- columna lateral -->
+    <aside>
+      <div class="card" role="complementary" aria-label="panel lateral">
+        <h3 style="margin-top:0;color:var(--accent-2);font-family:Montserrat, sans-serif">Manitas Verdes: resumen rápido</h3>
+        <p style="color:#274a2f;margin:8px 0 0 0;font-size:14px">
+          Producción: ~ 390 Millones • Reciclaje real: 9 – 10% • ~80% acumula en rellenos o ambiente. Reutilizar reduce microplásticos, emisiones y demanda de petróleo.
+        </p>
+
+        <div style="margin-top:12px">
+                    <button class="btn ghost" style="margin-left:6px" onclick="window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'})">Más abajo</button>
+        </div>
+
+        <div style="margin-top:14px" aria-hidden="true">
+          <!-- imagen decorativa: hoja y botella -->
+          <svg viewBox="0 0 200 120" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lg" x1="0" x2="1">
+                <stop offset="0" stop-color="#cfffdd"/><stop offset="1" stop-color="#8fe0a0"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="200" height="120" rx="12" fill="url(#lg)"/>
+            <g transform="translate(24,12)">
+              <path d="M20 60c0-18 28-28 28-28s-6 12-6 22c0 14-22 14-22 6z" fill="#1b7a33"/>
+              <rect x="80" y="6" width="22" height="56" rx="6" fill="#2f9e4a"/>
+              <circle cx="90" cy="20" r="3" fill="#e9fff4"/>
+            </g>
+          </svg>
+        </div>
+
+        <div style="margin-top:10px;color:#214a2f;font-size:13px">
+          <strong>Tip químico:</strong><br>
+          Reutilizar preserva las cadenas poliméricas originales y evita la escisión por calor/UV que genera microplásticos.
+        </div>
+      </div>
+
+      <!-- tres bloques pequeños -->
+      <div style="margin-top:12px" class="card">
+        <div class="grid-3" role="list">
+          <div class="small" role="listitem">
+            <!-- icono reciclaje -->
+            <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+              <path d="M32 8l-8 8h6v12l10-6-8-14z" fill="#2f9e4a"/>
+              <path d="M12 36l8 8v-6h12l-6-10-14 8z" fill="#1b7a33"/>
+              <path d="M44 36l8-8h-6V16L36 22l8 14z" fill="#2f9e4a"/>
+            </svg>
+            <div style="font-weight:700;color:var(--accent-2);margin-top:6px">Reusar</div>
+            <div style="font-size:13px;color:#2d5336">Prioridad sobre reciclar</div>
+          </div>
+          <div class="small" role="listitem">
+            <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+              <circle cx="32" cy="32" r="28" fill="#eaffee"/>
+              <path d="M20 36h24v6H20z" fill="#1b7a33"/>
+            </svg>
+            <div style="font-weight:700;color:var(--accent-2);margin-top:6px">Separar</div>
+            <div style="font-size:13px;color:#2d5336">Mejor calidad de reciclado</div>
+          </div>
+          <div class="small" role="listitem">
+            <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+              <rect x="12" y="12" width="40" height="40" rx="8" fill="#f1fff5"/>
+              <path d="M20 40c6-6 18-6 24 0" stroke="#2f9e4a" stroke-width="3" fill="none"/>
+            </svg>
+            <div style="font-weight:700;color:var(--accent-2);margin-top:6px">Apoya</div>
+            <div style="font-size:13px;color:#2d5336">Propuestas locales y tiendas retornables</div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- pie con créditos -->
+  <div style="margin-top:18px;color:#274a2f;font-size:13px;max-width:980px">
+    <small>Contenido: síntesis basada en datos cientificos acerca del reciclaje para ayudarte a ti, a mi y al mundo. Texto elaborado para ser claro y útil. — Manitas Verdes </small>
+  </div>
+
+</body>
+</html>
+
